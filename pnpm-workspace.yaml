@@ -1,0 +1,12 @@
+# Native modules allowed to run their install scripts.
+#
+# pnpm 11 blocks postinstall by default and this is where the allowlist lives -
+# the `pnpm.onlyBuiltDependencies` key in package.json is silently ignored.
+# `backend/pnpm-workspace.yaml` carries the same file for the same reason.
+#
+# sharp: Next's image optimiser needs its native binary, or `next build` warns
+#        and falls back to unoptimised images.
+# @sentry/cli: only used when a DSN is configured; harmless either way.
+allowBuilds:
+  sharp: true
+  '@sentry/cli': true
